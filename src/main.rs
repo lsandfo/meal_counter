@@ -3,7 +3,7 @@ use std::{env, process::exit};
 
 fn main() {
     const PRICE: f32 = 2.50;
-    let mut days: i32;
+    let mut days: u32;
     let mut value: f32;
     let date: String;
     let today: String = get_date();
@@ -42,7 +42,7 @@ fn main() {
             "-s" => {
                 if args.len() >= 3 {
                     days = args[2]
-                        .parse::<i32>()
+                        .parse::<u32>()
                         .expect("-s braucht Zahl als arugment!");
                     value = days as f32 * PRICE;
                     print_save(days, value, &today);

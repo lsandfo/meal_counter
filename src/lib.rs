@@ -26,10 +26,10 @@ use std::fs::{read_to_string, write};
 /// get_save nimmt den Path zum Savefile als &str und gibt die enthaltenen Tage als i32, die Kosten als f32
 /// und das aktuelle Datum YYYY.mm.dd als String zurück.
 /// Ist kein Savefile vorhanden werden 0 Tage, 0.00 Kosten und 0000.00.00 als Datum zurück gegeben
-pub fn get_save(save_file: &str) -> (i32, f32, String) {
+pub fn get_save(save_file: &str) -> (u32, f32, String) {
     let sv_raw = read_to_string(save_file).unwrap_or(format!("0;0.00;{}", get_date()));
     let mut sv = sv_raw.split(";");
-    let days: i32 = sv.next().unwrap().parse::<i32>().unwrap_or(0);
+    let days: u32 = sv.next().unwrap().parse::<u32>().unwrap_or(0);
     let value: f32 = sv.next().unwrap().parse::<f32>().unwrap_or(0.00);
     let date: String = sv.next().unwrap_or(&get_date()).to_string();
     (days, value, date)
@@ -40,22 +40,17 @@ pub fn get_save(save_file: &str) -> (i32, f32, String) {
 /// Es wird ein Result mit Ok(True) bei erfolg wiedergegeben, alternativ der entstandene Error
 /// Ist die Tagesangabe negativ wird Ok(False) wiedergegeben und nicht gespeichert
 pub fn write_save(
-    days: i32,
+    days: u32,
     value: f32,
     save_file: &str,
 ) -> Result<bool, Box<dyn std::error::Error>> {
-    if days < 0 {
-        println!("Tage können nicht negativ sein!");
-        Ok(false)
-    } else {
-        let date = get_date();
-        write(save_file, format!("{days};{value:.2};{date}"))?;
-        Ok(true)
-    }
+    let date = get_date();
+    write(save_file, format!("{days};{value:.2};{date}"))?;
+    Ok(true)
 }
 
 /// print_save printetd einfach die gegebennen Tage(days, i32), Kosten(value, f32) und Datum(date, String).
-pub fn print_save(days: i32, value: f32, date: &String) {
+pub fn print_save(days: u32, value: f32, date: &String) {
     println!("Tage:\t{days:>10}\nKosten:\t{value:>10.2}\nStand:\t{date}");
 }
 
