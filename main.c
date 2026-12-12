@@ -43,18 +43,16 @@ void get_date(){
 void load_save(){
   if((save_file = fopen(SAVE, "r")) == NULL){
     printf("Noch kein Savefile gefunden. lege neues unter '%s' an\n", SAVE);
-    get_date();
-    save_file = fopen(SAVE, "w");
   }
   else{
     fscanf(save_file,"%u;%f;%s", &days, &value, date);
-    fclose(save_file);
-    save_file = fopen(SAVE, "w");
   } 
+  fclose(save_file);
 }
 
 // get_and_save() berechnet den aktuellen Preis und speichert die Tage + Preis im savefile
 void get_and_save(){
+    save_file = fopen(SAVE, "w");
     value = days * PRICE;
     fprintf(save_file, "%u;%0.2f;%s", days, value, date);
     printf("Tage:\t%12u\nKosten:\t%12.2f\nStand:\t%12s\n", days, value, date);
@@ -156,6 +154,7 @@ int main(){
   assert(days == 1);
   printf("Test: Tage auf 4 setzen, versuchen um 1 erhöhen was nicht geht, dann um 1 verringern.\n"
     "Sollten 4 Tage 10.00 Kosten sein\n");
+  load_save();
   days = 4;
   get_and_save();
   load_save();
