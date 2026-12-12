@@ -43,6 +43,7 @@ void get_date(){
 void load_save(){
   if((save_file = fopen(SAVE, "r")) == NULL){
     printf("Noch kein Savefile gefunden. lege neues unter '%s' an\n", SAVE);
+    save_file = fopen(SAVE, "w");
   }
   else{
     fscanf(save_file,"%u;%f;%s", &days, &value, date);
@@ -153,7 +154,7 @@ int main(){
   add_day();
   assert(days == 1);
   printf("Test: Tage auf 4 setzen, versuchen um 1 erhöhen was nicht geht, dann um 1 verringern.\n"
-    "Sollten 4 Tage 10.00 Kosten sein\n");
+    "Sollten 3 Tage 7.50 Kosten sein\n");
   load_save();
   days = 4;
   get_and_save();
