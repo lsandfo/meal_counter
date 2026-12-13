@@ -7,20 +7,21 @@
 
 // Makros wenn das kein Test ist
 #ifdef TESTS
-#define SAVE "./testsave"
 #define VERSION "Testversion"
 
 #else
 
-#define VERSION "0.4.5-C"
+#define VERSION "0.4.6-C"
 
-#define SAVE "/home/lsandfo/.meal_counter"
 
 #endif
+
+
 
 #define PRICE 2.50
 #define BF_SIZE 12
 
+char SAVE[30];
 
 char buffer[BF_SIZE];
 FILE* save_file;
@@ -103,6 +104,14 @@ void get_help(){
 #ifndef TESTS
 // Main
 int main(int argc, char** argv){
+  char* save = getenv("HOME");
+  if ( save == NULL){
+    printf("HOME nicht gesetzt, bitte setzen!\n");
+    return 1;   
+  } else {
+    sprintf(SAVE, "%s/.meal_counter", save);
+  }
+  
   int opt;
   load_save();
   if(argc <= 1){
@@ -149,6 +158,7 @@ int main(int argc, char** argv){
 
 
 int main(){
+  strcpy(SAVE, "./testsave");
   printf("Test: Save-Erstellen, Tag sollte 1 sein\n");
   load_save();
   add_day();

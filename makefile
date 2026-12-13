@@ -1,7 +1,7 @@
 all: meal-counter
 
 meal-counter: main.c
-	cc main.c -o meal-counter
+	cc main.c -Wall -Wextra -o meal-counter
 
 
 test: main.c
