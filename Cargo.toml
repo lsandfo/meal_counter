@@ -1,8 +1,10 @@
 [package]
 name = "meal_counter"
-version = "0.4.0"
+version = "1.0.0"
 edition = "2024"
 authors = ["Lukas Sandforth <lsandfo@gmail.com>"]
+description = "meal_counter - Tagesrechner für Essensgeld"
 
 [dependencies]
 chrono = "0.4.45-R"
+clap = { version = "4.6.10", features = ["derive"] }

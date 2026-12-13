@@ -5,14 +5,14 @@ die Tage, die unser kurzer bei der Tagesmutter ist, zählt und gesammtkosten fü
 ## Usage:
 | Option | Usage |
 |- |- |   
-| none |   Tag Incrementieren          |
-| -a   |   Tag manuell Incrementieren  |
-| -h   |   help    |
-| -m   |   Minus 1 Tag |
-| -s x |   Auf Tag x setzen    |
-| -i   |   Tage anzeigen   |
-| -r   |   Tage auf 0 zurück setzen    |
-| -v   |   Version anzeigen |
+| none          |   Tag Incrementieren          |
+| -a --add      |   Tag manuell Incrementieren  |
+| -h --help     |   help    |
+| -m --minus    |   Minus 1 Tag |
+| -s --set x    |   Auf Tag x setzen    |
+| -i --info     |   Tage anzeigen   |
+| -r --reset    |   Tage auf 0 zurück setzen    |
+| -V --version  |   Version anzeigen |
 
 ## Kosten Info:
 Die Kosten (value) sind Hard auf 2.50 Codiert (Siehe Lib.rs => PRICE) und werden mit der gegebenen Tagesanzahl (days) multiplizert.
@@ -21,6 +21,3 @@ Die Kosten (value) sind Hard auf 2.50 Codiert (Siehe Lib.rs => PRICE) und werden
 Ohne Argument, wird der Tag bei ausführung einmal täglich um einen Tag erhöht.
 Möchte man den Tag Counter dann nochmal verändern, muss dies per Argument geschehen.
 Eine negativ anzahl von Tagen wird nicht gespeichert.
-
-## Portierung & Versionierung
-Das ganze wahr ein Rust lern Projekt. Aber da ich keine Zeit mehr habe mich mehr mit Rust zu beschäftigen und das hier täglich nutze, habe ich entschieden es in C neu zu schreiben.  
