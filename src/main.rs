@@ -1,6 +1,6 @@
 use clap::Parser;
 use meal_counter::{get_date, get_save, print_save, write_save};
-use std::{env};
+use std::env;
 
 #[derive(Parser)]
 #[command(version, about, long_about = None)]
@@ -9,9 +9,14 @@ struct Cli {
     set: Option<u32>,
     #[arg(long, short, default_value_t = false, help = "Einen Tag hinzufügen")]
     add: bool,
-    #[arg(long, short, default_value_t = false, help ="Einen Tag abziehen")]
+    #[arg(long, short, default_value_t = false, help = "Einen Tag abziehen")]
     minus: bool,
-    #[arg(long, short, default_value_t = false, help = "Aktuellen Stand ausgeben")]
+    #[arg(
+        long,
+        short,
+        default_value_t = false,
+        help = "Aktuellen Stand ausgeben"
+    )]
     info: bool,
     #[arg(long, short, default_value_t = false, help = "Stand auf 0 Setzen")]
     reset: bool,
@@ -30,14 +35,12 @@ fn main() {
 
     let args = Cli::parse();
 
-
     if args.add {
         (days, _, _) = get_save(save_file);
         days += 1;
         value = days as f32 * PRICE;
         print_save(days, value, &today);
         write_save(days, value, save_file).unwrap();
-
     } else if args.minus {
         (days, _, date) = get_save(save_file);
         days -= 1;
@@ -70,4 +73,3 @@ fn main() {
         write_save(days, value, save_file).unwrap();
     }
 }
-
