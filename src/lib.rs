@@ -51,7 +51,15 @@ pub fn write_save(
 
 /// print_save printetd einfach die gegebennen Tage(days, i32), Kosten(value, f32) und Datum(date, String).
 pub fn print_save(days: u32, value: f32, date: &String) {
-    println!("Tage:\t{days:>10}\nKosten:\t{value:>10.2}\nStand:\t{date}");
+    println!(
+        "+--------+------------+\n\
+         | Tage   | {days:>10} |\n\
+         +--------+------------+\n\
+         | Kosten | {value:>10.2} |\n\
+         +--------+------------+\n\
+         | Stand  | {date:>10} |\n\
+         +--------+------------+"
+    );
 }
 
 /// get_date ist Wrapper für Aktuelles Datum im richtigen format,
