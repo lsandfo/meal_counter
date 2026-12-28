@@ -93,11 +93,12 @@ void rst_days(){
 void get_help(){
   printf("Optionen:\n"
 	 "-h\t\tDiese Hilfe\n"
-	 "-a\t\tTag addieren"
+	 "-a\t\tTag addieren\n"
 	 "-m\t\tTag abziehen\n"
 	 "-r\t\tDaten Resetten\n"
-	 "-s NUM\tTag auf NUM setzen\n"
+	 "-s NUM\t\tTag auf NUM setzen\n"
 	 "-i\t\tDaten anzeigen\n"
+	 "-v\t\tVersion anzeigen\n"
 	 "Kein Arg\tEinen Tag addieren\n\n");
 }
 

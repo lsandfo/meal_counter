@@ -12,3 +12,4 @@ none    Tag Incrementieren
 -s x    Auf Tag x setzen
 -i      Tage anzeigen
 -r      Tage auf 0 zurück setzen
+-v      Version anzeigen
