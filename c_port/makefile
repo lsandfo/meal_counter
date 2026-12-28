@@ -11,3 +11,6 @@ test: main.c
 clean:
 	rm meal-counter
 
+install: meal-counter
+	cp meal-counter $(HOME)/.local/bin/meal-counter
+
