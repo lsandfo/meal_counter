@@ -32,14 +32,20 @@ void get_date(){
 }
 
 
-// load_save() läd die Werte aus dem savefile oder erstellt ein neues
+// load_save() läd die Werte aus dem savefile, oder bleibt bei den Standard Werten
 void load_save(){
   if((save_file = fopen(SAVE, "r")) == NULL){
     printf("Noch kein Savefile gefunden. lege neues unter '%s' an\n", SAVE);
     get_date();
+    return;
   }
   else{
-    int results = fscanf(save_file,"%u;%f;%s", &days, &value, date);
+    char buffer[64];
+    if (fgets(buffer, sizeof(buffer), save_file ) == NULL ){
+      printf("Savefile scheint leer zu sein. Nutze default werte!\n");
+      return;
+    }
+    int results = sscanf(buffer,"%u;%f;%10s", &days, &value, date);
     if (results != 3){
       printf("Savefile konnte nicht korrekt gelesen werden!\n"
         "Nutze Default werte für fehlende Werte.\n");
