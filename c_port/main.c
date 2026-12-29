@@ -40,13 +40,10 @@ void load_save(){
     return;
   }
   else{
-    char buffer[64];
-    if (fgets(buffer, sizeof(buffer), save_file ) == NULL ){
-      printf("Savefile scheint leer zu sein. Nutze default werte!\n");
-      return;
-    }
+    char buffer[24];
+    char *readsize = fgets(buffer, sizeof(buffer), save_file );
     int results = sscanf(buffer,"%u;%f;%10s", &days, &value, date);
-    if (results != 3){
+    if (results != 3 || readsize == NULL){
       printf("Savefile konnte nicht korrekt gelesen werden!\n"
         "Nutze Default werte für fehlende Werte.\n");
     }
