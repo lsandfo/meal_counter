@@ -5,7 +5,9 @@
 #include <time.h>
 
 
-#define SAVE "/home/lsandfo/.meal_counter"
+#ifndef SAVE
+#define SAVE "./.meal_counter"
+#endif
 
 #define PRICE 2.50
 #define BF_SIZE 12
